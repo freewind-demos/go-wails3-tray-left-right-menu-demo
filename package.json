@@ -1,0 +1,7 @@
+{
+  "name": "go-wails3-tray-left-right-menu-demo",
+  "private": true,
+  "scripts": {
+    "start": "go run ."
+  }
+}
