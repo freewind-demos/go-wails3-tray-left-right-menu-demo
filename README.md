@@ -21,9 +21,9 @@ go run .
 pnpm start
 ```
 
-启动后看菜单栏右侧，会多出一个「三横杠」图标加文字「托盘」。
+启动后看菜单栏右侧，会多出一个「三横杠」图标加文字「Wails · 托盘」。
 
-左键点它，弹出「左键 · 今天 / 左键 · 明天 / — / 左键 · 清空标题」，点前三项会改托盘旁边的文字。
+左键点它，弹出「左键 · 今天 / 左键 · 明天 / — / 左键 · 清空标题」，点前三项会改托盘旁边的文字，前缀「Wails · 」一直保留，只有点「清空标题」时才剩一个「Wails」。
 
 右键点它，弹出「Wails 文档 / 关于 / — / 退出」。
 
@@ -88,6 +88,6 @@ menu.Add("左键 · 今天").OnClick(func(*application.Context) {
 menu.AddSeparator()
 ```
 
-`Add` 返回 `*MenuItem`，链式 `OnClick` 挂回调；`AddSeparator()` 插分隔线。左键菜单的每一项都在改 `tray.SetLabel`，这样点完立刻能看到效果——托盘文字从「托盘」变成「今天」。
+`Add` 返回 `*MenuItem`，链式 `OnClick` 挂回调；`AddSeparator()` 插分隔线。左键菜单的每一项都在改 `tray.SetLabel`，这样点完立刻能看到效果——托盘文字从「Wails · 托盘」变成「Wails · 今天」。
 
 右键菜单里演示了另外两种常见动作：`app.Browser.OpenURL` 打开文档，`app.Dialog.Info()` 弹原生对话框，以及用 `app.Quit()` 退出进程。

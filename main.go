@@ -12,6 +12,9 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/application"
 )
 
+// trayLabelPrefix 是托盘文字的前缀：界面上始终带着框架名，一眼能认出这是 Wails 的 demo。
+const trayLabelPrefix = "Wails · "
+
 // trayIcon 是 44×44 的黑色三横杠图片。
 // macOS 上它会被当作「模板图」：系统按深浅色自动把它渲染成白色或黑色。
 //
@@ -21,7 +24,7 @@ var trayIcon []byte
 func main() {
 	// 这个 demo 没有窗口，只活在菜单栏里。
 	app := application.New(application.Options{
-		Name:        "托盘菜单演示",
+		Name:        "Wails 托盘菜单演示",
 		Description: "左键和右键弹出不同的菜单",
 		Mac: application.MacOptions{
 			// Accessory：不出现在 Dock 里，也不抢焦点，典型的后台工具形态。
@@ -32,7 +35,7 @@ func main() {
 	// 创建托盘图标，并给它一个初始标题。
 	tray := app.SystemTray.New()
 	tray.SetTemplateIcon(trayIcon)
-	tray.SetLabel("托盘")
+	tray.SetLabel(trayLabelPrefix + "托盘")
 
 	// 两个菜单分别是左键和右键要弹的内容。
 	leftMenu := buildLeftMenu(tray)
@@ -64,15 +67,16 @@ func buildLeftMenu(tray *application.SystemTray) *application.Menu {
 
 	// 每项点击后改托盘标题，这样能直接看到「哪个菜单被点了」。
 	menu.Add("左键 · 今天").OnClick(func(*application.Context) {
-		tray.SetLabel("今天")
+		tray.SetLabel(trayLabelPrefix + "今天")
 	})
 	menu.Add("左键 · 明天").OnClick(func(*application.Context) {
-		tray.SetLabel("明天")
+		tray.SetLabel(trayLabelPrefix + "明天")
 	})
 	// 分隔线把「选项」和「收尾动作」分开。
 	menu.AddSeparator()
 	menu.Add("左键 · 清空标题").OnClick(func(*application.Context) {
-		tray.SetLabel("")
+		// 清空标题时仍保留框架名，方便对照是哪个框架的 demo。
+		tray.SetLabel("Wails")
 	})
 
 	return menu
